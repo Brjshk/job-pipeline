@@ -1,0 +1,69 @@
+{
+  "ats": "ashby",
+  "_source": "Checked on live forms. Structure only: answers come from my-info/profile.json.",
+  "url_patterns": [
+    "jobs.ashbyhq.com/<company-slug>/<ashby_jid>/application",
+    "app.careerpuck.com/job-board/<company>?ashby_jid=<uuid> (WRAPPER - bypass it)"
+  ],
+  "login_required": false,
+  "fast_path": [
+    "Jump STRAIGHT to jobs.ashbyhq.com/<slug>/<jid>/application. The ashby_jid is visible in a LinkedIn redirect URL's query string, and a CareerPuck/company-careers wrapper only costs extra navigation.",
+    "One browser_evaluate dump of document.querySelectorAll('label, input, textarea, select, button') gives every label + id + class + button text with ZERO snapshots.",
+    "Fill text fields via browser_fill_form using [id=\"<uuid>\"] attribute selectors; click yes/no buttons; commit autocompletes by clicking the option.",
+    "Verify attached filename by grepping document.body.innerText for /pdf/i - Ashby prints it inline."
+  ],
+  "widgets": {
+    "yes_no": {
+      "note": "NOT radios. Pairs of button[type=submit] with text Yes/No, class ashby-application-form-input-yesno-option, backed by a hidden checkbox.",
+      "pattern": "Real Playwright clicks, indexed in DOM order: button:text-is(\"No\") >> nth=1",
+      "verify": "Check which buttons carry the _active_ class (e.g. _active_1svni_57). Reliable on all 3 forms."
+    },
+    "autocomplete": {
+      "selector": "input.ashby-application-form-input-autocomplete",
+      "pattern": "Type the text, then browser_find the option \"...\" and click its ref. Typing ALONE leaves it uncommitted.",
+      "multiple": "Address several on one page by >> nth=N in DOM order (Overstory had 3: country, location, time zone).",
+      "examples": {
+        "time_zone": "query \"Pacific\" -> option \"PST - Pacific US/Canada\""
+      }
+    },
+    "resume_upload": {
+      "pattern": "Click button.ashby-application-form-input-file-dropzone-upload to raise the file chooser, then browser_file_upload.",
+      "pitfall": "A decoy autofill button reads \"Upload file\" (lowercase f) vs the resume dropzone's \"Upload File\" - button:has-text(\"Upload File\") is a strict-mode violation across the two. Use the class, with >> nth=0 for resume when a Cover Letter dropzone also exists."
+    }
+  },
+  "pitfalls": [
+    {
+      "issue": "Ashby custom-question ids are raw UUIDs STARTING WITH A DIGIT, so #776f203c-... throws 'is not a valid selector'",
+      "fix": "Always use the attribute form [id=\"<uuid>\"]. Costs one wasted call per form otherwise."
+    },
+    {
+      "issue": "Scoping the field dump to 'form ...' returns an empty string",
+      "cause": "Ashby renders the application OUTSIDE a <form> element",
+      "fix": "Do not scope the querySelectorAll to form."
+    },
+    {
+      "issue": "Dropdown selection can silently fail to commit - field shows typed text but is empty server-side",
+      "fix": "If a submit is rejected citing a field you filled, re-open the dropdown and click the option from the listbox directly rather than retrying Enter."
+    },
+    {
+      "issue": "No pre-attached/stale resume appeared on any of the 3 forms tested",
+      "note": "Still upload and verify explicitly - do not rely on this holding."
+    },
+    {
+      "issue": "EEO/radio fields DO accept .check() from browser_fill_form",
+      "note": "The playbook's Ashby React-radio DOM-click failure applies to browser_evaluate DOM clicks, not to browser_fill_form, which issues real Playwright checks."
+    },
+    {
+      "issue": "The Ashby company SLUG is often NOT the company name - jobs.ashbyhq.com/aurora/<jid> 404s; the real slug was aurora-operations-inc",
+      "fix": "If the guessed direct URL 404s, load the company's own careers page once and read the iframe src via browser_evaluate (iframe id=ashby_embed_iframe, or any iframe whose src includes ashbyhq), then navigate to that exact URL. One evaluate beats a guess-and-404 loop."
+    },
+    {
+      "issue": "pressSequentially APPENDS to an existing value rather than replacing it - produced 'VisaVisa' and a submit rejected as 'Missing entry for required field: Most Recent Company' even though the field looked filled",
+      "fix": "Clear the field or use a plain fill/re-fill before resubmitting. If a submit is rejected naming a field that visibly has a value, suspect doubled text."
+    }
+  ],
+  "confirmation": "Success page reads 'Your application was successfully submitted.' - sufficient evidence, no Gmail search needed.",
+  "application_limits": {
+    "aurora": "max 1 application per identical job per 90 days; max 3 company-wide per 30 days (stated on Aurora's form)"
+  }
+}

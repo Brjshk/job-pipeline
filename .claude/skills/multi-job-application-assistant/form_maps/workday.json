@@ -1,0 +1,232 @@
+{
+  "_meta": {
+    "ats": "workday",
+    "url_patterns": [
+      "*.myworkdayjobs.com",
+      "*.myworkdaysite.com",
+      "company careers pages that redirect to wdN.myworkdayjobs.com (e.g. Sedgwick, NVIDIA)"
+    ],
+    "login": "An account is needed. Use Google sign-in when offered and the browser is signed in; otherwise park: the user signs in or creates the account.",
+    "verified_from": "Live runs on several tenants",
+    "confidence": "workday_dump.js and the formField-* ids held on every tenant tried"
+  },
+  "steps_in_order": [
+    {
+      "name": "Autofill with Resume",
+      "note": "Upload the job's resume here. 'Use My Last Application' can throw 'Something went wrong': reload the plain /apply URL and use Autofill with Resume. Confirm the filename via evaluate; the file input can silently stay at 0 files -> one retry, then Blocked."
+    },
+    {
+      "name": "My Information",
+      "fields": {
+        "How Did You Hear About Us?": {
+          "profile": "the board the job was found on",
+          "widget": "may be a nested picker: click the category, then the leaf",
+          "required": true
+        },
+        "Country": {
+          "profile": "contact.country",
+          "pitfall": "autofill can pick the wrong country. Fix it FIRST, then redo Address/State (changing country resets them)."
+        },
+        "Given Name(s) / Family Name": {
+          "profile": "contact.first_name / contact.last_name",
+          "pitfall": "autofill can put city/state text here. Always overwrite."
+        },
+        "Address Line 1": {
+          "profile": "contact.address_line_1",
+          "required": true
+        },
+        "City": {
+          "profile": "contact.city"
+        },
+        "State": {
+          "profile": "contact.state",
+          "widget": "select"
+        },
+        "Postal Code": {
+          "profile": "contact.postal_code",
+          "required": true
+        },
+        "Phone Device Type": {
+          "profile": "Mobile",
+          "widget": "select",
+          "required": true
+        },
+        "Country Phone Code": {
+          "profile": "from contact.country",
+          "pitfall": "Never open this ~250-option list unless the prefilled value is wrong."
+        },
+        "Phone Number": {
+          "profile": "contact.phone, digits only, no +1"
+        },
+        "Address Line 2/3, '- Local' variants, Phone Extension": {
+          "profile": "leave blank"
+        }
+      }
+    },
+    {
+      "name": "My Experience",
+      "fields": {
+        "Work Experience": {
+          "pitfall": "autofill scrambles title/company and can drop the oldest employer. Compare every entry with my-info/resume.json and re-add missing ones with 'Add Another'."
+        },
+        "Role description text": {
+          "pitfall": "square brackets trigger an 'illegal characters' error: replace [Patent] with (Patent)."
+        },
+        "Education / School": {
+          "widget": "typeahead",
+          "pattern": "click, type the FULL school name slowly, Enter."
+        },
+        "Field of Study": {
+          "pattern": "type then Enter; wording differs by tenant."
+        },
+        "LinkedIn": {
+          "profile": "contact.linkedin_url"
+        }
+      }
+    },
+    {
+      "name": "Application Questions",
+      "cost_warning": "Often 15-25 dropdowns. Use ONE workday_dump.js, then ONE workday_pick_all.js. Never open, snapshot and click each one.",
+      "answer_source": "profile.json: work_authorization, confirmed_answers, logistics. Anything not answered there: park."
+    },
+    {
+      "name": "Voluntary Disclosures",
+      "fields": {
+        "Gender / Race / Veteran": "eeo_self_identification",
+        "Terms and Conditions checkbox": "consents.application_terms_and_privacy"
+      }
+    },
+    {
+      "name": "Self Identify (CC-305 disability form, only on some tenants)",
+      "fields": {
+        "Name": "contact.first_name + last_name",
+        "Date": "today, MM/DD/YYYY spinbuttons",
+        "Disability": "eeo_self_identification.disability"
+      },
+      "pitfall": "Name/Date may only appear after Save and Continue errors; check the 'Errors Found' banner if the step will not advance."
+    },
+    {
+      "name": "Review",
+      "note": "Submit. Confirmation = URL ends .../jobTasks/completed/application and text 'Application Submitted'. Read via evaluate, no snapshot."
+    }
+  ],
+  "global_pitfalls": [
+    "Footer intercepts clicks near the bottom of a step: scrollIntoView({block:'center'}) first.",
+    "Dropdown options are reachable by JS click on listbox li (workday_pick_all.js does this).",
+    "Required empty fields give no error until Save and Continue; workday_dump.js shows required+empty up front.",
+    "Step advances only when the 'Errors Found' banner is absent; dump again to see which field errs.",
+    "Sign-in submit needs a REAL click on [data-automation-id=click_filter]; JS click on signInSubmitButton does nothing.",
+    "After setting [Patent]->(Patent) via native setter Workday keeps a stale 'illegal characters' error: click into the textarea, press End, Space, Backspace, then Save and Continue.",
+    "workday_dump misreads chip typeaheads (School) as empty even when filled: check innerText of formField-school before clicking Add Another (a stray blank Education entry needs browser_find to delete).",
+    "Application Questions ids are hex GUIDs: iterate formField-* by index. Option text can contain zero-width chars and 'Select One' entries: match with regex, not exact text.",
+    "Phone Device Type can autofill as 'Select One' (verify every run).",
+    "Real clicks needed for radios/checkbox groups on Adobe; CC-305 date spinbuttons ignore fill (click the -display element, type digits 09242026).",
+    "Some employers cap ACTIVE applications (for example 5): the form can still show 'completed' while an email says the limit was hit. Check Gmail after submitting to one of them.",
+    {
+      "id": "bulk_dropdown_one_call",
+      "issue": "Setting dropdowns one call each is the main cost blowout on Workday.",
+      "fix": "ONE async browser_evaluate looping btn.click() -> sleep 400ms -> click the matching li[role=option] set 9-10 selects in a SINGLE call.(Accenture wd103, GEICO wd1). Use this first.",
+      "exceptions": "Fails for (a) nested prompt pickers and (b) occasional single fields (GEICO FCRA and veteran dropdowns) - those need a real browser_click on the button and then on the li."
+    },
+    {
+      "id": "nested_how_did_you_hear",
+      "issue": "'How Did You Hear About Us?' is a nested react-virtualized prompt picker whose search box does NOT filter. Typing is useless; JS clicks on category promptOptions do not drill down; PageDown jumps to the end of the list. Cost ~12 calls at Accenture.",
+      "fix": "REAL Playwright click on the category ('Job Boards'), then set the listbox scrollTop (~700) in one browser_evaluate, read the newly rendered options in a SECOND call, then click 'LinkedIn'."
+    },
+    {
+      "id": "phone_format_rejected",
+      "issue": "A formatted phone such as '+1 (555) 555-0100' can be rejected.",
+      "fix": "Enter digits only: 5555550100."
+    },
+    {
+      "id": "preferred_name_checkbox_stuck",
+      "issue": "'I have a preferred name' checkbox pre-checked and refused to uncheck (Accenture).",
+      "fix": "Harmless when the preferred name equals the legal name - leave it checked and move on rather than fighting it."
+    },
+    {
+      "id": "autofill_drops_employer",
+      "issue": "Autofill with resume can silently drop a whole employment entry.",
+      "fix": "Count the entries against my-info/resume.json and re-add any missing one."
+    },
+    {
+      "id": "candidate_home_session_error_after_submit",
+      "issue": "After a genuine submit, re-opening /candidateHome or /candidateHome/myApplications returned 'There are 1 error(s)' (GEICO).",
+      "fix": "This does NOT invalidate the submission. The redirect to .../jobTasks/completed/application (plus a 'Jobs You Have Applied to' panel) is the documented success signal - record Submitted, do not re-verify via Candidate Home."
+    },
+    {
+      "id": "signin_needs_real_click",
+      "issue": "Workday sign-in submit does not fire from a JS click.",
+      "fix": "Real browser_click on div[data-automation-id=\"click_filter\"][aria-label=\"Sign In\"]. Confirmed again at GEICO."
+    },
+    {
+      "id": "date_spinbutton_real_keys",
+      "issue": "MM/YYYY date spinbuttons IGNORE JS native-value setters and dispatched KeyboardEvents - the display updates but React state does not, so Save throws 'field is required' or 'Enter a date between 1900 and 2100'. Biggest cost driver of the",
+      "fix": "Real click on #<id>-dateSectionMonth-display, then ONE browser_press_key per digit (first digit resets the section, focus auto-advances month->year): 6 presses per date."
+    },
+    {
+      "id": "textarea_fill_no_register",
+      "issue": "Playwright fill() does not register on Workday <textarea> fields; native-setter text also fails to commit, leaving Role Description as 'No Response' on Review.",
+      "fix": "Use pressSequentially on textareas. It APPENDS to existing text: clear the field first or the value doubles."
+    },
+    {
+      "id": "school_picker_no_items",
+      "issue": "Some tenants' 'School or University' picker returns 'No Items.' for every query including empty, and rejects typed free text, blocking a required Education entry (confirmed workday.wd5 / Workday's own tenant).",
+      "fix": "Education is usually OPTIONAL on Workday - delete the entry entirely to clear the required-field error rather than fighting the picker."
+    },
+    {
+      "id": "how_did_you_hear_no_linkedin_leaf",
+      "issue": "Not every tenant has a LinkedIn leaf under Job Boards.",
+      "fix": "Fall back to Socially > Social Media (workday.wd5) or Job Board > 'Linkedin Jobs' (nvidia.wd5). Check what the category actually contains rather than assuming 'LinkedIn'."
+    },
+    {
+      "id": "apply_manually_avoids_upload_bug",
+      "issue": "The prior NVIDIA silent resume-upload failure was tied to the 'Use My Last Application' flow.",
+      "fix": "Go to /apply/applyManually instead - upload succeeded first attempt with 'Successfully Uploaded!'"
+    },
+    {
+      "id": "phone_device_type_varies",
+      "issue": "Phone Device Type options are tenant-specific - nvidia.wd5 offers only Home / Home Cellular, no 'Mobile', and the field needs a real click.",
+      "fix": "Read the actual options; pick Home Cellular when Mobile is absent."
+    }
+  ],
+  "fast_path": [
+    "Sign-in check",
+    "Upload the resume, verify the file name with evaluate",
+    "Per step: workday_dump.js, then one fill, then workday_pick_all.js for the dropdowns, then workday_dump.js again: no required field empty, no error",
+    "Review: submit, read the confirmation with evaluate. Target: 35 calls or fewer."
+  ],
+  "tenants": {
+    "salesforce": {
+      "host": "salesforce.wd12.myworkdayjobs.com",
+      "quirks": [
+        "no disability form step",
+        "10 tenant-specific questions",
+        "max 3 roles per 12 months"
+      ]
+    },
+    "adobe": {
+      "host": "adobe.wd5.myworkdayjobs.com",
+      "quirks": [
+        "Google sign-in offered",
+        "\"How did you hear\" is a multi-level typeahead",
+        "some radios need real clicks"
+      ]
+    },
+    "nvidia": {
+      "host": "nvidia.wd5.myworkdayjobs.com",
+      "quirks": [
+        "Google sign-in offered",
+        "use /apply/applyManually, not \"Use My Last Application\"",
+        "Phone Device Type offers Home / Home Cellular only"
+      ]
+    },
+    "accenture": {
+      "host": "accenture.wd103.myworkdayjobs.com",
+      "quirks": [
+        "Google sign-in offered",
+        "nested \"How did you hear\" picker",
+        "digits-only phone"
+      ]
+    }
+  }
+}

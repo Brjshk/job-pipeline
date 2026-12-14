@@ -1,0 +1,28 @@
+{
+  "_sample": true,
+  "name": "Alex Morgan",
+  "headline": "Staff Machine Learning Engineer",
+  "contact": ["alex.morgan@example.com", "555-555-0100", "Springfield, IL"],
+  "links": [{"text": "LinkedIn: linkedin.com/in/example", "url": "https://www.linkedin.com/in/example"}],
+  "experience": [
+    {"company": "Northwind Analytics", "dates": "Mar 2022 - Present", "title": "Staff Machine Learning Engineer", "location": "Remote",
+     "bullets": [
+       "Built an evaluation suite for LLM agents that checks every release against curated test sets before deployment.",
+       "Designed a multi-agent support assistant in Python that plans, retrieves documents and drafts answers for review.",
+       "Set up model serving on Kubernetes with autoscaling and dashboards for latency and cost."
+     ]},
+    {"company": "Contoso Retail", "dates": "Jun 2018 - Feb 2022", "title": "Senior Data Scientist", "location": "Chicago, IL",
+     "bullets": [
+       "Developed demand forecasting models in PyTorch and XGBoost used by the store planning team.",
+       "Ran A/B tests with product managers and reported results to business stakeholders.",
+       "Built feature pipelines in Spark and Airflow that feed the forecasting and ranking models."
+     ]},
+    {"company": "Fabrikam Labs", "dates": "Jul 2016 - May 2018", "title": "Data Engineer", "location": "Chicago, IL",
+     "bullets": ["Automated batch data pipelines on AWS and added data quality checks."]}
+  ],
+  "education": [
+    {"school": "Example State University", "dates": "May 2016", "degree": "M.S. in Computer Science", "location": "Springfield, IL"},
+    {"school": "Example State University", "dates": "May 2014", "degree": "B.S. in Mathematics", "location": "Springfield, IL"}
+  ],
+  "extra_sections": []
+}

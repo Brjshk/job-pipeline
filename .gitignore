@@ -1,0 +1,17 @@
+# private: your details, results, logs, memory and browser sign-ins never go to GitHub
+!/my-info/*
+!/my-info/samples/
+!/output/*
+!/output/.gitkeep
+!/logs/*
+!/logs/.gitkeep
+!/data/*
+!/data/memory/
+!/data/memory/*
+!/data/memory/.gitkeep
+.env
+.venv/
+!.claude/settings.local.json
+.playwright-mcp/
+__pycache__/
+*.pyc

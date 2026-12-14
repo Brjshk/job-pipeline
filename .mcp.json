@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y", "@playwright/mcp@0.0.87",
+        "--user-data-dir", "data/browser",
+        "--output-dir", "data/browser-output",
+        "--init-script", ".claude/skills/multi-job-application-assistant/form_maps/js/form_helpers.js"
+      ]
+    }
+  }
+}

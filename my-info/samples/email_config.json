@@ -1,0 +1,13 @@
+{
+  "gmail": {"query": "in:inbox newer_than:3d -in:sent -category:promotions -category:social", "page_size": 25},
+  "judge": {"max_rewrites": 2},
+  "auto_send": {
+    "enabled": false, "interactive_only": true, "require_known_contact": true, "allow_attachments": false,
+    "categories": ["Interview", "HR/Recruiter", "Hiring Manager"]
+  },
+  "pipeline": {
+    "auto_send": false, "days": 3,
+    "noise_senders": ["glassdoor.com", "indeed.com", "builtin.com", "wellfound.com", "theladders.com", "jobalerts-noreply@linkedin.com", "jobs-noreply@linkedin.com"]
+  },
+  "signature": {"professional": "Best regards,\nAlex Morgan", "personal": "Alex"}
+}

@@ -1,0 +1,21 @@
+{
+  "approve_before_apply": true,
+  "max_results": 20,
+  "days": 7,
+  "minimum_salary": 180000,
+  "minimum_hourly": 100,
+  "min_experience": 8,
+  "max_experience": 10,
+  "require_stated": true,
+  "min_fit": 60,
+  "per_company": 3,
+  "local_area": {
+    "cities": [],
+    "linkedin_name": "",
+    "wellfound_slug": ""
+  },
+  "linkedin_minutes": 20,
+  "posting_cache_days": 2,
+  "browser_headed": true,
+  "browser_tabs": 8
+}

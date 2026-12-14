@@ -1,0 +1,6 @@
+{
+  "_readme": "exclude_companies entries: a name, or {company, aliases, reason, until: YYYY-MM-DD (expires by itself), mode: \"flag\" (warn only)}.",
+  "exclude_companies": [],
+  "flag_friction": [],
+  "hard_skip_patterns": []
+}

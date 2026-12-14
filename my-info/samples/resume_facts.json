@@ -1,0 +1,45 @@
+{
+  "_sample": true,
+  "_readme": "The ONLY content a tailored resume may add. Every sentence and skill must be true. Keep the four opener keys and both closers. tags = words in a job posting that make the sentence relevant. aliases = regex, synonyms = exact other names for a skill.",
+  "openers": {
+    "agentic": "Machine learning engineer building LLM agents and the tooling that keeps them reliable in production.",
+    "ml": "Machine learning engineer who takes models from research to production for enterprise use cases.",
+    "data": "Data scientist and machine learning engineer who ships production models with business teams.",
+    "platform": "Machine learning engineer building the platforms that train, serve and monitor production models."
+  },
+  "always_first": ["eval_suite"],
+  "sentences": {
+    "eval_suite": {"text": "Built an evaluation suite for LLM agents that checks every release against curated test sets.", "tags": ["evaluation", "evals", "agent", "agentic", "benchmark", "llm", "quality"]},
+    "multi_agent": {"text": "Designed a multi-agent support assistant that plans, retrieves documents and drafts answers.", "tags": ["agent", "agentic", "multi-agent", "rag", "retrieval", "orchestration", "nlp"]},
+    "serving": {"text": "Set up autoscaling model serving on Kubernetes.", "tags": ["serving", "inference", "kubernetes", "deployment", "infrastructure", "mlops", "latency"]},
+    "monitoring": {"text": "Added dashboards that track model latency and cost.", "tags": ["monitoring", "observability", "grafana", "reliability", "cost"]},
+    "forecasting": {"text": "Developed demand forecasting models used by a retail planning team.", "tags": ["forecasting", "time series", "retail", "demand", "data scien"]},
+    "experiments": {"text": "Ran A/B tests with product managers and reported results to stakeholders.", "tags": ["a/b", "experiment", "statistics", "stakeholder", "product"]},
+    "pipelines": {"text": "Built Spark and Airflow feature pipelines for forecasting and ranking models.", "tags": ["pipeline", "spark", "airflow", "etl", "data engineering", "ranking"]},
+    "quality": {"text": "Automated batch data pipelines on AWS with data quality checks.", "tags": ["aws", "data quality", "automation", "batch", "cloud"]}
+  },
+  "closers": {
+    "languages": "Writes production Python, SQL and TypeScript.",
+    "mentorship": "Mentors engineers and reviews designs."
+  },
+  "skills": {
+    "Programming Languages": ["Python", "SQL", "TypeScript", "Bash"],
+    "Machine Learning": ["PyTorch", "scikit-learn", "XGBoost", "Demand Forecasting", "Ranking Models", "A/B Testing"],
+    "Generative AI": ["LLM Agents", "LangGraph", "Model Context Protocol (MCP)", "Retrieval-Augmented Generation (RAG)", "LLM Evaluation", "Prompt Engineering", "Hugging Face"],
+    "Data Engineering": ["Apache Spark", "Airflow", "Data Quality Checks", "Feature Pipelines", "PostgreSQL"],
+    "Cloud and Infrastructure": ["AWS", "Kubernetes", "Docker", "Terraform", "GitHub Actions"],
+    "Serving and MLOps": ["Model Serving", "MLflow", "Autoscaling", "FastAPI", "REST APIs"],
+    "Monitoring": ["Grafana", "Prometheus", "Latency Tracking", "Cost Tracking"]
+  },
+  "aliases": {
+    "Retrieval-Augmented Generation (RAG)": "\\brag\\b|retrieval",
+    "LLM Agents": "\\bagents?\\b|agentic",
+    "AWS": "\\baws\\b"
+  },
+  "synonyms": {
+    "AWS": ["Amazon Web Services"],
+    "Model Context Protocol (MCP)": ["MCP"],
+    "Retrieval-Augmented Generation (RAG)": ["RAG"],
+    "LLM Evaluation": ["LLM evaluation", "evals"]
+  }
+}

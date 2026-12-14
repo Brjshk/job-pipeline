@@ -1,0 +1,36 @@
+{
+  "_sample": true,
+  "_readme": "Replace every value with your own, then delete _sample. null = not answered: the apply worker leaves such a question blank and parks the job for you. Never store passwords here.",
+  "contact": {
+    "first_name": "Alex", "last_name": "Morgan", "email": "alex.morgan@example.com", "phone": "555-555-0100",
+    "address_line_1": "100 Example St", "city": "Springfield", "state": "Illinois", "postal_code": "62701",
+    "country": "United States", "linkedin_url": "https://www.linkedin.com/in/example"
+  },
+  "work_authorization": {
+    "authorized_in_us": true, "needs_sponsorship": false,
+    "status": "US citizen | US permanent resident (green card) | visa type",
+    "countries_of_citizenship": null
+  },
+  "logistics": {
+    "salary_expectation": "Open / negotiable", "salary_numeric": null, "notice_period": "2 weeks",
+    "relocation": false, "max_office_days_per_week": 3, "time_zone": "America/Chicago"
+  },
+  "experience": {
+    "total_years": 9,
+    "years_by_skill": {"Python": 9, "Machine learning": 8, "LLM": 3}
+  },
+  "eeo_self_identification": {
+    "gender": "Decline to answer", "race_ethnicity": "Decline to answer",
+    "veteran_status": "Decline to answer", "disability": "Decline to answer"
+  },
+  "consents": {
+    "application_terms_and_privacy": true, "sms_messages": null, "interview_recording_or_ai_notetaker": null,
+    "background_check": null, "arbitration_or_class_waiver": null
+  },
+  "confirmed_answers": {
+    "Are you at least 18 years old?": true,
+    "Do you have a non-compete that limits this job?": null,
+    "Are you related to anyone at the company?": null,
+    "Have you worked for this company before?": null
+  }
+}

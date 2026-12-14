@@ -1,0 +1,20 @@
+{
+  "enabledMcpjsonServers": [
+    "playwright"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/*)",
+      "Bash(python .claude/skills/*)",
+      "PowerShell(python scripts/*)",
+      "PowerShell(python .claude/skills/*)",
+      "Edit(/data/**)",
+      "Edit(/output/**)",
+      "mcp__playwright"
+    ],
+    "deny": [
+      "Read(/.env)",
+      "mcp__playwright__browser_run_code_unsafe"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "ats": "greenhouse",
+  "_source": "Checked on live forms. Structure only: answers come from my-info/profile.json.",
+  "url_patterns": [
+    "job-boards.greenhouse.io/<slug>/jobs/<id>",
+    "app.greenhouse.io/embed/job_app?token=<id>",
+    "job-boards.greenhouse.io/embed/job_app?for=<slug>&token=<gh_jid>",
+    "<company>.com/job-description/<id>?gh_jid=<id>  (company-hosted GH embed; gh- prefixed field ids)"
+  ],
+  "login_required": false,
+  "fast_path": [
+    "Navigate direct to the job-boards URL; do NOT route through a company careers page.",
+    "Upload the resume FIRST, verify filename, then fill text fields in one browser_fill_form.",
+    "Right before Submit run ONE call: browser_evaluate `() => window.__ats.ghCheck({first, last, resume: '<pdf filename>', country: 'United States'})`. It auto-fixes a duplicated first/last name and reports a stale resume or blank phone country in `problems`; fix those (re-upload / set Phone Country) and call it again until ok:true. Never submit with problems left.",
+    "Submit, then read confirmation via browser_evaluate on document.title / URL."
+  ],
+  "widgets": {
+    "react_select": {
+      "value_read": "The react-select input's .value is ALWAYS empty even when a choice IS committed. Read `.select__single-value` innerText instead to verify.",
+      "option_selector": "div[id^=\"react-select-<fieldId>-option-N\"], or div[class*=\"select__option\"]",
+      "commit_pattern": "Type with pressSequentially, then CLICK the option div. Pressing Enter does NOT commit reliably on current Greenhouse.",
+      "note": "This contradicts the generic click->type->Enter rule; for Greenhouse specifically, click the option.",
+      "tenant_variation": "On the C3 AI company-hosted embed, a JS mousedown+click on [role=option] DOES commit, and all 8 dropdowns were set in ONE browser_evaluate. Try the bulk JS approach first on company-hosted embeds; fall back to real clicks on job-boards.greenhouse.io."
+    },
+    "resume_upload": {
+      "pattern": "Click the visible \"Attach\" button to raise the file chooser.",
+      "pitfall": "The #resume input and its label[for=resume] are pointer-blocked - clicking them fails.",
+      "pitfall2": "An embedded company video can overlay the Attach button and swallow the click, opening a stray tab (seen on Recursion). Verify no new tab opened; close it if so."
+    }
+  },
+  "pitfalls": [
+    {
+      "issue": "first_name duplicates into itself (\"Alex\" -> \"AlexAlex\") after resume attach or any re-render",
+      "frequency": "occurred on ALL 4 forms",
+      "fix": "One browser_evaluate read of #first_name right before submit; re-fill if duplicated. No validation error is thrown, so it ships silently otherwise.",
+      "exception": "Did NOT occur on the C3 AI company-hosted embed. Still check it explicitly before every submit - the check is one cheap evaluate."
+    },
+    {
+      "issue": "Required EEO race/ethnicity field renders its validation ONLY after a failed submit",
+      "seen": "Verkada",
+      "fix": "Set race/ethnicity proactively before the first submit click rather than discovering it via rejection."
+    },
+    {
+      "issue": "Stale resume auto-attached from an unrelated prior application",
+      "fix": "Always upload explicitly and verify the displayed filename. Never use Autofill output unchecked."
+    },
+    {
+      "issue": "Phone Country left blank by autofill",
+      "fix": "Set explicitly to United States. job-boards.greenhouse.io: react-select #country (value shows as +1 in .select__single-value) beside intl-tel-input; blank state title is Select country. ghCheck reads both."
+    },
+    {
+      "issue": "Transient 403 / WAF block on embed and careers page",
+      "fix": "Retry ONCE from a brand-new tab (not a reload) after a short wait, then escalate to Blocked - Technical Failure."
+    },
+    {
+      "issue": "Company-page embed slug != public company name (e.g. WEKA embeds for=wekatest)",
+      "fix": "Read the iframe src via browser_evaluate rather than guessing the embed URL."
+    },
+    {
+      "issue": "job-boards.greenhouse.io/<slug>/jobs/<id> can 404 even with a valid gh_jid (confirmed C3 AI 8621286002)",
+      "fix": "Fall back to the company-hosted embed at <company>.com/job-description/<id>?gh_jid=<id>. On that variant every field id is gh--prefixed: gh-first_name, gh-question_*."
+    }
+  ],
+  "field_vocab": {
+    "gender": "Some tenants use \"Man\"/\"Woman\" NOT \"Male\"/\"Female\" - typing \"Male\" yields ZERO options (confirmed on Recursion). Try Man/Woman if Male/Female returns nothing.",
+    "veteran": "\"No, I am not a veteran\" / \"I am not a protected veteran\" depending on tenant wording",
+    "how_did_you_hear": "LinkedIn"
+  }
+}
