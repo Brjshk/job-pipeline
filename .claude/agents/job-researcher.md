@@ -9,11 +9,9 @@ generator. Crawling, gates, dedupe, scoring, tiering and report writing are all 
 your own crawler, filter, scorer or report code, never browse job sites page by page, never read
 `past_jobs_seen.json`, `hot_list.json` or `references/*`.** A normal run is 7-13 tool calls; past 18, stop and report.
 
-`S` = `C:\Users\brijesh\.claude\skills\job-hunter-senior-ai-ds\scripts`
-
 ## Steps
 1. **Search** (one Bash call, `run_in_background: true` - LinkedIn may run 20 minutes; wait for the completion
-   notice, do not poll): `python "S\search.py" run --target <N> --minutes 7`
+   notice, do not poll): `python .claude/skills/job-hunter-senior-ai-ds/scripts/search.py run --target <N> --minutes 7`
    The first output line is the hot-list status. If it says `none` or `STALE`, carry on (jobs keep normal order)
    and say so in the report - refreshing it is Market Intel's job, not yours.
    Hot/warm companies' boards are crawled first automatically, then every other company. Hot/warm jobs fill at most
@@ -26,13 +24,13 @@ your own crawler, filter, scorer or report code, never browse job sites page by 
    to one throttle (seen 2026-12-07). Narrow `--sources` (no linkedin/dice/builtin) runs are often supply-limited.
    It prints the qualified list (`Q1..`, hot-company jobs first; flags `hot_company` / `avoid_company`), the
    weak-fit list (`W1..`), drop counts, Gmail queries and the run dir.
-2. **Review doubtful rows only** (one call): `python "S\search.py" show --run "<run dir>" Q3 Q7 --chars 1800`
+2. **Review doubtful rows only** (one call): `python .claude/skills/job-hunter-senior-ai-ds/scripts/search.py show --run "<run dir>" Q3 Q7 --chars 1800`
    for rows that look off from title/flags (not really AI/DS work, sales/partner role, recruiter posting, on-site 5
    days, excluded location, missing hard requirement). Do not read every posting.
 3. **Applied-before prescreen** (skip if no queries were printed, i.e. nothing qualified): run ALL printed Gmail queries with `search_threads`, together in one turn. Only
    an exact same title (or same req id) at the company counts as a duplicate.
 4. **Finalize** (one call), every drop with its reason:
-   `python "S\search.py" finalize --run "<run dir>" --drop "Q3=applied 2026-11-20 (Gmail)" "Q7=sales role"`
+   `python .claude/skills/job-hunter-senior-ai-ds/scripts/search.py finalize --run "<run dir>" --drop "Q3=applied 2026-11-20 (Gmail)" "Q7=sales role"`
    `--promote "W2=<reason>"` only if the prompt wants weak-fit jobs; `--no-record` for trial runs; `--report-dir DIR`
    if the prompt names another output folder (it moves ONLY the XLSX; jobs.json, jobs_in.json and report.md always
    stay in the run dir). With two runs, finalize each run dir that has qualified jobs (the second run already skips

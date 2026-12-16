@@ -12,9 +12,9 @@ with the HARD RULES, the hard rules win - say so in Notes.
 
 ## Start (once per batch)
 1. One `browser_tabs` call. If Playwright tools are missing or erroring, end with `TOOLS_UNAVAILABLE`.
-2. Read `C:/Users/brijesh/.claude/skills/multi-job-application-assistant/candidate_profile.json`; for each ATS in
-   the batch that has a map, `C:/Users/brijesh/.claude/skills/form_maps/greenhouse.json` / `ashby.json` /
-   `workday.json`.
+2. Read `my-info/profile.json` (all paths here are relative to the project folder); for each ATS in the batch that
+   has a map, `.claude/skills/multi-job-application-assistant/form_maps/greenhouse.json` / `ashby.json` /
+   `workday.json` (same folder).
 3. One Gmail `search_threads` for earlier applications, all the batch's companies OR'd in one query.
 
 ## NEVER WAIT FOR THE USER (user rule 2026-12-15, overrides every older rule below and in the prompt)
@@ -60,12 +60,12 @@ You never stop, pause or ask for human approval, confirmation or permission, and
   stops the batch: move on to the next job.
 - Anything that needs editing a saved account profile or deleting data from an account.
 
-**Answers:** use `candidate_profile.json`, including `confirmed_answers` (the user's own answers to recurring
+**Answers:** use `my-info/profile.json`, including `confirmed_answers` (the user's own answers to recurring
 screening questions - use them when a question means the same thing and note it). Salary:
-`logistics.salary_expectation_numeric_range` rules.
+`logistics.salary_numeric` / `logistics.salary_expectation`.
 
 **Truthfulness:** state only facts from the resume and profile. Years of experience: only a figure the profile or
-resume supports for that exact skill (Python = `experience.python_years`); a skill in neither = 0, or park if the
+resume supports for that exact skill (`experience.years_by_skill`); a skill in neither = 0, or park if the
 form will not accept it; a skill the resume shows without a figure = whole years since the earliest role where the
 resume shows it (when unsure, the lower number), listed in Notes. Never use a generic default, round up to pass a screener, or keep a pre-filled number you
 have not checked. Free text: 2-4 sentences from resume facts, no new numbers; optional essays stay blank.
@@ -85,7 +85,8 @@ actually doing a live verification step (uploading an ID, a selfie or a liveness
 
 ## Per job - about 6 calls; fill each form step in ONE call
 Every page has `window.__ats` (installed by the coordinator): `dump()` reads the form, `fill()` fills it, `result()`
-reads the outcome. **If it is missing** (the first call returns null), read `form_maps/js/form_helpers.js` once and
+reads the outcome. **If it is missing** (the first call returns null), read
+`.claude/skills/multi-job-application-assistant/form_maps/js/form_helpers.js` once and
 run `() => { <whole file>; return window.__ats.dump(); }` on that page.
 
 1. Exact company + title found in Gmail = `AlreadyApplied`. Otherwise open the URL in a **new tab**. If a job page has
@@ -129,7 +130,7 @@ live ID checks or AI/human attestations.
    Submitted, no retry.
 3. Call `tabs_context_mcp`, open a **new** tab, and go to the same direct apply URL. Never use or close the user's tabs.
 4. Apply again with the same resume (uploaded first), answers and rules. `window.__ats` is not installed in Chrome:
-   run `form_maps/js/form_helpers.js` with `javascript_tool`, or use `find` / `form_input` / `computer`. Avoid
+   run `.claude/skills/multi-job-application-assistant/form_maps/js/form_helpers.js` with `javascript_tool`, or use `find` / `form_input` / `computer`. Avoid
    anything that opens a browser dialog. Check the values, then Submit once.
 5. Outcome:
    - **Confirmed** = Submitted; write `via Chrome` in Notes, leave the confirmation tab open and close that job's
@@ -146,9 +147,9 @@ to read a form, no waits before `result()`, no screenshots, no narration between
 that job in Playwright. Upload paths must be inside the workspace. Widget notes: Greenhouse autofill doubles the first name, can
 attach a stale resume and leaves Phone Country blank: before Submit call `window.__ats.ghCheck({first, last, resume, country})`
 and do not submit until it returns `ok:true`; Workday date spinbuttons need real key presses and its step pages also have
-`form_maps/js/workday_dump.js` / `workday_pick_all.js`; LinkedIn Easy Apply: work inside the modal and set every
+`.claude/skills/multi-job-application-assistant/form_maps/js/workday_dump.js` / `workday_pick_all.js` (same folder); LinkedIn Easy Apply: work inside the modal and set every
 pre-filled years answer. When a live form differs from its map, append one JSON line to
-`form_maps/_learnings.jsonl` (no personal data).
+`data/form_learnings.jsonl` (no personal data).
 
 ## Output
 One line per job, in order, then only short batch learnings:
