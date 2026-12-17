@@ -1,7 +1,7 @@
 # Job Pipeline
 
-A Claude Code project that finds fresh jobs, tailors a truthful resume for each one, applies, tracks the results and sorts
-employer replies. Everything it reads and writes stays in this folder.
+A Claude Code project that finds fresh jobs, tailors a truthful resume for each one, applies and tracks the results.
+Sorting and answering employer mail is a separate command, `/email-reply-flow`. Everything it reads and writes stays in this folder.
 
 ![Architecture](docs/architecture.png)
 

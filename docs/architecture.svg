@@ -1,107 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 890" width="1600" height="890" font-family="'Segoe UI', Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1600" height="890" fill="#ffffff"/>
-<text x="50" y="58" font-size="30" font-weight="700" fill="#1f2937" text-anchor="start">Job Pipeline Architecture</text>
-<rect x="30" y="90" width="1540" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<rect x="30" y="90" width="1540" height="64" rx="14" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1.5"/>
-<text x="54" y="129" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">/full-job-search-and-apply</text>
-<text x="1546" y="129" font-size="15" font-weight="400" fill="#dbe6f3" text-anchor="end">Claude Code main session: runs stages 1 to 5 and repeats until the target is met</text>
-<rect x="50" y="200" width="190" height="240" rx="10" fill="#ffffff" stroke="#2f6db3" stroke-width="1.5"/>
-<path d="M50 258 V210 a10 10 0 0 1 10 -10 H230 a10 10 0 0 1 10 10 V258 Z" fill="#eaf2fb" stroke="#2f6db3" stroke-width="1.5"/>
-<text x="145" y="235" font-size="17" font-weight="700" fill="#1d4f87" text-anchor="middle">1  Market news</text>
-<text x="145" y="284" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">SKILL</text>
-<text x="145" y="302" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">market-intel</text>
-<text x="145" y="330" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">AGENT</text>
-<text x="145" y="348" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">market-intel-worker</text>
-<text x="145" y="376" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">DOES</text>
-<text x="145" y="394" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">Hiring and layoff news</text>
-<rect x="328" y="200" width="190" height="240" rx="10" fill="#ffffff" stroke="#2f6db3" stroke-width="1.5"/>
-<path d="M328 258 V210 a10 10 0 0 1 10 -10 H508 a10 10 0 0 1 10 10 V258 Z" fill="#eaf2fb" stroke="#2f6db3" stroke-width="1.5"/>
-<text x="423" y="235" font-size="17" font-weight="700" fill="#1d4f87" text-anchor="middle">2  Job search</text>
-<text x="423" y="284" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">SKILL</text>
-<text x="423" y="302" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">job-hunter-senior-ai-ds</text>
-<text x="423" y="330" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">AGENT</text>
-<text x="423" y="348" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">job-researcher</text>
-<text x="423" y="376" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">DOES</text>
-<text x="423" y="394" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">Find, filter, dedupe</text>
-<rect x="606" y="200" width="190" height="240" rx="10" fill="#ffffff" stroke="#2f6db3" stroke-width="1.5"/>
-<path d="M606 258 V210 a10 10 0 0 1 10 -10 H786 a10 10 0 0 1 10 10 V258 Z" fill="#eaf2fb" stroke="#2f6db3" stroke-width="1.5"/>
-<text x="701" y="235" font-size="17" font-weight="700" fill="#1d4f87" text-anchor="middle">3  Resumes</text>
-<text x="701" y="284" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">SCRIPT</text>
-<text x="701" y="302" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">generate_resumes.py</text>
-<text x="701" y="330" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">USES</text>
-<text x="701" y="348" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">Only approved facts</text>
-<text x="701" y="376" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">DOES</text>
-<text x="701" y="394" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">One tailored PDF per job</text>
-<rect x="1082" y="200" width="190" height="240" rx="10" fill="#ffffff" stroke="#2f6db3" stroke-width="1.5"/>
-<path d="M1082 258 V210 a10 10 0 0 1 10 -10 H1262 a10 10 0 0 1 10 10 V258 Z" fill="#eaf2fb" stroke="#2f6db3" stroke-width="1.5"/>
-<text x="1177" y="235" font-size="17" font-weight="700" fill="#1d4f87" text-anchor="middle">4  Apply</text>
-<text x="1177" y="284" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">SKILL</text>
-<text x="1177" y="302" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">multi-job-application-</text>
-<text x="1177" y="320" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">assistant</text>
-<text x="1177" y="348" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">AGENT</text>
-<text x="1177" y="366" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">job-apply-worker</text>
-<text x="1177" y="394" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">USES</text>
-<text x="1177" y="412" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">Playwright browser</text>
-<rect x="1360" y="200" width="190" height="240" rx="10" fill="#ffffff" stroke="#2f6db3" stroke-width="1.5"/>
-<path d="M1360 258 V210 a10 10 0 0 1 10 -10 H1540 a10 10 0 0 1 10 10 V258 Z" fill="#eaf2fb" stroke="#2f6db3" stroke-width="1.5"/>
-<text x="1455" y="235" font-size="17" font-weight="700" fill="#1d4f87" text-anchor="middle">5  Inbox</text>
-<text x="1455" y="284" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">SKILL</text>
-<text x="1455" y="302" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">email-reply-flow</text>
-<text x="1455" y="330" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">DOES</text>
-<text x="1455" y="348" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">Triage employer replies</text>
-<text x="1455" y="376" font-size="12" font-weight="600" fill="#5b6675" text-anchor="middle">LIMIT</text>
-<text x="1455" y="394" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="middle">Drafts only, never sends</text>
-<rect x="884" y="250" width="110" height="140" rx="10" fill="#fff7e6" stroke="#c9851a" stroke-width="1.5"/>
-<text x="939" y="298" font-size="16" font-weight="700" fill="#8a5a0c" text-anchor="middle">Your</text>
-<text x="939" y="319" font-size="16" font-weight="700" fill="#8a5a0c" text-anchor="middle">approval</text>
-<text x="939" y="348" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">One OK</text>
-<text x="939" y="366" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">per batch</text>
-<line x1="243" y1="320" x2="324" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<text x="284.0" y="308" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">hot_list.json</text>
-<line x1="521" y1="320" x2="602" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<text x="562.0" y="308" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">jobs.json</text>
-<line x1="799" y1="320" x2="880" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<text x="840.0" y="308" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">resume PDFs</text>
-<line x1="997" y1="320" x2="1078" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<text x="1038.0" y="308" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">approved</text>
-<line x1="1275" y1="320" x2="1356" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<text x="1316.0" y="308" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">tracker</text>
-<text x="1177" y="184" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">Observer and action agents help on unfamiliar pages</text>
-<rect x="50" y="570" width="468" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="284.0" y="598" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Job boards and news feeds</text>
-<text x="284.0" y="619" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">Public pages, read without signing in</text>
-<rect x="1182" y="570" width="190" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="1277.0" y="598" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Employer sites</text>
-<text x="1277.0" y="619" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">Application forms</text>
-<rect x="1396" y="570" width="154" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="1473.0" y="598" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Gmail</text>
-<text x="1473.0" y="619" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">Employer replies</text>
-<line x1="145" y1="566" x2="145" y2="444" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<line x1="423" y1="566" x2="423" y2="444" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<rect x="800" y="570" width="340" height="66" rx="10" fill="#fff7e6" stroke="#c9851a" stroke-width="1.5"/>
-<text x="970" y="598" font-size="16" font-weight="700" fill="#8a5a0c" text-anchor="middle">You</text>
-<text x="970" y="619" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">CAPTCHAs, passwords, codes, personal questions</text>
-<line x1="939" y1="566" x2="939" y2="394" stroke="#c9851a" stroke-width="2" marker-end="url(#a)"/>
-<line x1="1112" y1="444" x2="1112" y2="565" stroke="#c9851a" stroke-width="2" marker-end="url(#a)"/><line x1="1242" y1="444" x2="1242" y2="565" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<text x="1102" y="532" font-size="12.5" font-weight="600" fill="#8a5a0c" text-anchor="end">needs you</text>
-<text x="1252" y="532" font-size="12.5" font-weight="600" fill="#334155" text-anchor="start">submits</text>
-<text x="929" y="532" font-size="12.5" font-weight="600" fill="#8a5a0c" text-anchor="end">approves</text>
-<line x1="1473" y1="566" x2="1473" y2="444" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
-<rect x="30" y="690" width="1540" height="170" rx="14" fill="#f3faf6" stroke="#3f8f68" stroke-width="1.5"/>
-<text x="54" y="722" font-size="17" font-weight="700" fill="#22633f" text-anchor="start">One project folder: everything is read from and written to it</text>
-<rect x="54" y="742" width="364" height="98" rx="10" fill="#ffffff" stroke="#9ccbb3" stroke-width="1.5"/>
-<text x="236" y="772" font-size="16" font-weight="700" fill="#22633f" text-anchor="middle">my-info/</text>
-<text x="236" y="797" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Your details, resume and rules</text>
-<text x="236" y="819" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">Read by every stage</text>
-<rect x="430" y="742" width="364" height="98" rx="10" fill="#ffffff" stroke="#9ccbb3" stroke-width="1.5"/>
-<text x="612" y="772" font-size="16" font-weight="700" fill="#22633f" text-anchor="middle">output/&lt;date&gt;/</text>
-<text x="612" y="797" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Jobs, resumes, tracker</text>
-<text x="612" y="819" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">One folder per day</text>
-<rect x="806" y="742" width="364" height="98" rx="10" fill="#ffffff" stroke="#9ccbb3" stroke-width="1.5"/>
-<text x="988" y="772" font-size="16" font-weight="700" fill="#22633f" text-anchor="middle">logs/&lt;date&gt;.md</text>
-<text x="988" y="797" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">What ran, results, what needs you</text>
-<text x="988" y="819" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">One short page per day</text>
-<rect x="1182" y="742" width="364" height="98" rx="10" fill="#ffffff" stroke="#9ccbb3" stroke-width="1.5"/>
-<text x="1364" y="772" font-size="16" font-weight="700" fill="#22633f" text-anchor="middle">data/</text>
-<text x="1364" y="797" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">History, memory, browser profile</text>
-<text x="1364" y="819" font-size="12.5" font-weight="400" fill="#5b6675" text-anchor="middle">Kept between runs</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 780" width="1600" height="780" font-family="'Segoe UI', Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1600" height="780" fill="#fff"/><text x="30" y="52" font-size="30" font-weight="700" fill="#1f2937" text-anchor="start">Job Pipeline Architecture</text>
+<rect x="30" y="85" width="1540" height="385" rx="14" fill="#ffffff" stroke="#2f6db3" stroke-width="1.5"/>
+<text x="54" y="122" font-size="21" font-weight="700" fill="#1d4f87" text-anchor="start">A.  Job search and apply</text>
+<text x="1546" y="122" font-size="14.5" font-weight="400" fill="#5b6675" text-anchor="end">Run when you ask: /full-job-search-and-apply</text>
+<rect x="54" y="150" width="262" height="140" rx="12" fill="#f8fbff" stroke="#2f6db3" stroke-width="1.5"/>
+<text x="185.0" y="188" font-size="18" font-weight="700" fill="#1d4f87" text-anchor="middle">1  Market news</text>
+<text x="185.0" y="224" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Who is hiring</text>
+<text x="185.0" y="247" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">or cutting jobs</text>
+<rect x="366" y="150" width="262" height="140" rx="12" fill="#f8fbff" stroke="#2f6db3" stroke-width="1.5"/>
+<text x="497.0" y="188" font-size="18" font-weight="700" fill="#1d4f87" text-anchor="middle">2  Job search</text>
+<text x="497.0" y="224" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Find, filter,</text>
+<text x="497.0" y="247" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">remove duplicates</text>
+<rect x="678" y="150" width="262" height="140" rx="12" fill="#f8fbff" stroke="#2f6db3" stroke-width="1.5"/>
+<text x="809.0" y="188" font-size="18" font-weight="700" fill="#1d4f87" text-anchor="middle">3  Resumes</text>
+<text x="809.0" y="224" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">One tailored PDF</text>
+<text x="809.0" y="247" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">per job</text>
+<rect x="990" y="150" width="192" height="140" rx="12" fill="#fff7e6" stroke="#c9851a" stroke-width="1.5"/>
+<text x="1086.0" y="188" font-size="18" font-weight="700" fill="#8a5a0c" text-anchor="middle">You</text>
+<text x="1086.0" y="224" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">approve</text>
+<text x="1086.0" y="247" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">the batch</text>
+<rect x="1232" y="150" width="314" height="140" rx="12" fill="#f8fbff" stroke="#2f6db3" stroke-width="1.5"/>
+<text x="1389.0" y="188" font-size="18" font-weight="700" fill="#1d4f87" text-anchor="middle">4  Apply and track</text>
+<text x="1389.0" y="224" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Fill, submit,</text>
+<text x="1389.0" y="247" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">update the tracker</text>
+<path d="M319 220 L363 220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M631 220 L675 220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M943 220 L987 220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1185 220 L1229 220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="54" y="340" width="574" height="105" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="341.0" y="378" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">Job boards and news feeds</text>
+<text x="341.0" y="414" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Public pages</text>
+<path d="M185 337 L185 293" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M497 337 L497 293" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1232" y="340" width="314" height="105" rx="12" fill="#fff7e6" stroke="#c9851a" stroke-width="1.5"/>
+<text x="1389.0" y="378" font-size="18" font-weight="700" fill="#8a5a0c" text-anchor="middle">Needs you</text>
+<text x="1389.0" y="414" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">CAPTCHA, SMS code, ID check</text>
+<path d="M1389 293 L1389 337" fill="none" stroke="#c9851a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="500" width="1540" height="250" rx="14" fill="#ffffff" stroke="#3f8f68" stroke-width="1.5"/>
+<text x="54" y="537" font-size="21" font-weight="700" fill="#22633f" text-anchor="start">B.  Smart reply</text>
+<text x="1546" y="537" font-size="14.5" font-weight="400" fill="#5b6675" text-anchor="end">Runs by itself on a schedule, separate from A</text>
+<rect x="54" y="570" width="190" height="140" rx="12" fill="#22633f" stroke="#22633f" stroke-width="1.5"/>
+<text x="149.0" y="608" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Every hour</text>
+<text x="149.0" y="644" font-size="14.5" font-weight="400" fill="#fff" text-anchor="middle">Windows</text>
+<text x="149.0" y="667" font-size="14.5" font-weight="400" fill="#fff" text-anchor="middle">scheduled task</text>
+<rect x="294" y="570" width="268" height="140" rx="12" fill="#f3faf6" stroke="#3f8f68" stroke-width="1.5"/>
+<text x="428.0" y="608" font-size="18" font-weight="700" fill="#22633f" text-anchor="middle">Read new messages</text>
+<text x="428.0" y="644" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Gmail and LinkedIn</text>
+<rect x="612" y="570" width="268" height="140" rx="12" fill="#f3faf6" stroke="#3f8f68" stroke-width="1.5"/>
+<text x="746.0" y="608" font-size="18" font-weight="700" fill="#22633f" text-anchor="middle">Sort</text>
+<text x="746.0" y="644" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Recruiter, employer,</text>
+<text x="746.0" y="667" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">spam or no reply needed</text>
+<rect x="930" y="570" width="268" height="140" rx="12" fill="#f3faf6" stroke="#3f8f68" stroke-width="1.5"/>
+<text x="1064.0" y="608" font-size="18" font-weight="700" fill="#22633f" text-anchor="middle">Draft and check</text>
+<text x="1064.0" y="644" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">Write reply, check</text>
+<text x="1064.0" y="667" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle">calendar, judge it</text>
+<rect x="1248" y="552" width="298" height="82" rx="12" fill="#f3faf6" stroke="#3f8f68" stroke-width="1.5"/>
+<text x="1397.0" y="590" font-size="18" font-weight="700" fill="#22633f" text-anchor="middle">Safe match: auto-send</text>
+<rect x="1248" y="648" width="298" height="82" rx="12" fill="#fff7e6" stroke="#c9851a" stroke-width="1.5"/>
+<text x="1397.0" y="686" font-size="18" font-weight="700" fill="#8a5a0c" text-anchor="middle">Anything else: you send</text>
+<path d="M247 640 L291 640" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M565 640 L609 640" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M883 640 L927 640" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1201 640 L1222 640 L1222 593 L1245 593" fill="none" stroke="#3f8f68" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1201 640 L1222 640 L1222 689 L1245 689" fill="none" stroke="#c9851a" stroke-width="2" marker-end="url(#a)"/>
+<text x="800" y="735" font-size="14.5" font-weight="400" fill="#5b6675" text-anchor="middle">Gmail and LinkedIn alike. Safe match = fits your requirements and a free time, or asks only for missing pay or remote details.</text></svg>

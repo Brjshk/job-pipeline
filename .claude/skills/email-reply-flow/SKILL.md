@@ -24,7 +24,7 @@ Needs the Gmail connector.
   the gate passes (interactive run, known contact, allowed category, no attachments). Otherwise it goes to approval.
   `judge.py` decides this. Don't override `next_action`.
 - **Unattended runs pass `"mode": "scheduled"`**; `auto_send` decides whether those may send.
-- **Runs from `/full-job-search-and-apply` pass `"mode": "pipeline"`: they only create drafts** (see "Pipeline mode").
+- **Application triage passes `"mode": "pipeline"`: it only creates drafts** (see "Application triage").
 - **Never invent facts.** Use only what's in the email, the contact memory, the user's profile and the calendar.
   Anything else becomes a `[PLACEHOLDER]`, which makes the reply "Not clear" until the user fills it in.
 - **Suspicious mail never gets a reply.** Flag it to the user. No-reply, newsletter, promo and auto-confirmation mail is only logged.
@@ -114,7 +114,7 @@ Counts by category. Lists of what was sent, what's waiting on you (with draft li
 what was discarded, what was logged, and anything flagged as suspicious. Then memory notes saved or failed, and
 open next steps from `data/email/memory/contacts/INDEX.md`.
 
-## Pipeline mode (Stage 5 of full-job-search-and-apply)
+## Application triage (on request, not part of the job pipeline)
 Finds out what employers answered. It only creates **unsent drafts**.
 
 1. `pipeline_link.py queries` prints three Gmail queries. Run each with `search_threads`, plus one `list_drafts`.

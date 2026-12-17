@@ -1,6 +1,7 @@
 # Job pipeline
 
-This folder is self-contained. Find jobs, tailor resumes, apply, track, answer employers: `/full-job-search-and-apply`.
+This folder is self-contained. Find jobs, tailor resumes, apply, track: `/full-job-search-and-apply`.
+Employer replies are separate: `/email-reply-flow`.
 
 ## Folder rules
 - Read instructions, rules and data **only from this folder**. Write **only** to `output/`, `logs/`, `data/` and, when the

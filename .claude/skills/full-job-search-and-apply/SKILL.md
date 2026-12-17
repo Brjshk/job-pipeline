@@ -1,6 +1,6 @@
 ---
 name: full-job-search-and-apply
-description: "Runs the whole job pipeline: market news, job search, a tailored resume per job, applications, tracking and employer replies. Use for requests like 'find and apply to 20 fresh jobs', 'run the pipeline for 15 openings' or /full-job-search-and-apply. For search only use job-hunter-senior-ai-ds; for job links the user already has use multi-job-application-assistant."
+description: "Runs the whole job pipeline: market news, job search, a tailored resume per job, applications and tracking. Use for requests like 'find and apply to 20 fresh jobs', 'run the pipeline for 15 openings' or /full-job-search-and-apply. For search only use job-hunter-senior-ai-ds; for job links the user already has use multi-job-application-assistant."
 ---
 
 # Full job search and apply
@@ -12,7 +12,7 @@ reached or the user stops. All paths are relative to the project folder; run eve
 1. Read the request: target count, exclusions, filters. No count given: ask. Confirm the plan in one line.
 2. `python scripts/setup.py check`. If it says NOT READY, show the items and stop: a real run on sample data would send a
    fictional person's details to employers.
-3. `python scripts/daily_log.py show` for what already happened today, and Stage 5 once for overnight replies.
+3. `python scripts/daily_log.py show` for what already happened today.
 
 ## Stage 1 - Market news (skip if `data/hot_list.json` is less than 3 days old)
 Spawn `market-intel-worker`: "Refresh the hot list." Optional: if it fails, log the problem and go on.
@@ -54,16 +54,12 @@ and ask one question: apply to all, or which to leave out. If false, go straight
 
 Parked jobs never stop the run. They appear under "Needs you" in the daily log; the user finishes them in the open tabs.
 
-## Stage 5 - Employer replies
-Once at the start and once before the final report. Follow "Pipeline mode" in
-`.claude/skills/email-reply-flow/SKILL.md`. It only creates drafts. No Gmail connector: say so and go on.
-
 ## Repeat
 Below target: go back to Stage 2. If a search finds nothing new, tell the user the supply is used up and offer wider filters
 (`--days`, salary, experience) or a run tomorrow; don't loosen a filter yourself.
 
 ## Final report
-Short: jobs found, resumes, submitted / needs you / other, replies that need an answer, and the link
+Short: jobs found, resumes, submitted / needs you / other, and the link
 `logs/<date>.md`. Every job table you show includes the ATS score.
 
 ## Logging
